@@ -1,5 +1,5 @@
 /*
- * 늘봄 놀이판 - 앱 뼈대
+ * 돌봄 놀이판 - 앱 뼈대
  * ------------------------------------------------------------
  * 모든 활동은 NeulbomPlay.register({...}) 로 등록합니다.
  * 홈 화면의 카드와 화면 전환(#/활동id)은 자동으로 만들어집니다.
@@ -74,11 +74,11 @@
     const activity = activities.find(a => a.id === id);
     window.scrollTo(0, 0);
     if (activity) {
-      document.title = activity.title + ' · 늘봄 놀이판';
+      document.title = activity.title + ' · 돌봄 놀이판';
       app.innerHTML = '';
       activity.render(app, { storage, escapeHtml });
     } else {
-      document.title = '늘봄 놀이판 · 돌봄교실 창의놀이';
+      document.title = '돌봄 놀이판 · 돌봄교실 창의놀이';
       renderHome(app);
     }
   }
