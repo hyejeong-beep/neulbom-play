@@ -1,0 +1,102 @@
+/* ===== 늘봄 놀이판 기본 스타일 ===== */
+:root {
+  --bg: #fbf7f0;
+  --ink: #2b2a28;
+  --muted: #7a746b;
+  --line: #e6dfd3;
+  --accent: #e8643c;     /* 주황 */
+  --accent-2: #2f8f83;   /* 청록 */
+  --card: #ffffff;
+  --radius: 14px;
+  --font: 'Noto Sans KR', 'Malgun Gothic', '맑은 고딕', sans-serif;
+  --font-fun: 'Jua', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--bg); }
+a { color: inherit; }
+
+.topbar { display: flex; align-items: baseline; gap: 12px; padding: 14px 24px; background: #fff; border-bottom: 1px solid var(--line); }
+.brand { font-family: var(--font-fun); font-size: 26px; text-decoration: none; color: var(--accent); }
+.tagline { color: var(--muted); font-size: 14px; }
+.footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px; }
+
+/* ----- 홈 ----- */
+.home { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+.home__title { font-family: var(--font-fun); font-size: 34px; margin: 0 0 6px; font-weight: normal; }
+.home__sub { color: var(--muted); margin: 0 0 28px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+.card { position: relative; display: block; background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); padding: 22px; text-decoration: none; transition: transform .15s, border-color .15s, box-shadow .15s; }
+a.card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 8px 20px rgba(0,0,0,.06); }
+.card__emoji { font-size: 40px; }
+.card__cat { margin-top: 10px; font-size: 12px; color: var(--accent-2); font-weight: 700; }
+.card__title { font-family: var(--font-fun); font-size: 24px; margin: 4px 0 6px; }
+.card__desc { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.card--soon { opacity: .55; }
+.card__badge { position: absolute; top: 16px; right: 16px; font-size: 12px; background: #eee8dd; padding: 3px 10px; border-radius: 99px; }
+
+/* ----- 단어찾기 화면 ----- */
+.ws-layout { display: grid; grid-template-columns: 360px 1fr; gap: 24px; padding: 24px; align-items: start; }
+.panel { position: sticky; top: 16px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; max-height: calc(100vh - 32px); overflow: auto; }
+.back { font-size: 14px; color: var(--muted); text-decoration: none; }
+.panel__title { font-family: var(--font-fun); font-weight: normal; font-size: 26px; margin: 8px 0 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; font-size: 14px; }
+.field > span { font-weight: 700; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.field.row { flex-direction: row; }
+.field.row label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; flex: 1; }
+input[type=text], input[type=number], textarea, select { font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid #d6cec0; border-radius: 8px; background: #fff; width: 100%; }
+.row select { flex: 1; width: auto; }
+textarea { resize: vertical; line-height: 1.5; }
+.seg { display: flex; flex-direction: column; gap: 6px; }
+.seg label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.check { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 12px; cursor: pointer; }
+.more { border-top: 1px dashed var(--line); padding-top: 12px; margin-bottom: 12px; }
+.more summary { cursor: pointer; font-weight: 700; font-size: 14px; margin-bottom: 12px; }
+.actions { display: flex; gap: 8px; }
+.btn { font: inherit; font-size: 15px; padding: 10px 14px; border-radius: 10px; border: 1px solid #d6cec0; background: #fff; cursor: pointer; flex: 1; }
+.btn:hover { border-color: var(--accent); }
+.btn--primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+.btn--ghost { flex: 0 0 auto; font-size: 13px; padding: 8px 10px; }
+.muted { color: var(--muted); }
+.ok { color: var(--accent-2); }
+.warn { color: #b3261e; font-size: 13px; margin-top: 10px; line-height: 1.5; }
+.tip { font-size: 12px; margin-top: 12px; }
+.preview { display: flex; flex-direction: column; align-items: center; gap: 24px; overflow-x: auto; }
+
+/* ----- A4 활동지 ----- */
+.sheet { width: 190mm; min-height: 277mm; background: #fff; padding: 0; box-shadow: 0 4px 18px rgba(0,0,0,.08); font-family: var(--font-fun); color: #111; display: flex; flex-direction: column; align-items: center; }
+.sheet__head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8mm; padding: 4mm 2mm 4mm; }
+.sheet__titlebox { font-size: 13mm; line-height: 1; padding: 3mm 7mm; border: 1.2mm double #222; border-radius: 3mm; white-space: nowrap; }
+.sheet__answer { font-size: 6mm; color: #fff; background: var(--accent); border-radius: 2mm; padding: 1mm 3mm; vertical-align: middle; }
+.sheet__meta { font-size: 6mm; display: flex; flex-direction: column; gap: 3mm; flex: 1; }
+.sheet__name span { display: inline-block; width: 40mm; border-bottom: 0.5mm solid #111; }
+.ws-grid { border-collapse: collapse; margin-top: 2mm; }
+.ws-grid td { width: var(--cell); height: var(--cell); border: 0.3mm solid #222; text-align: center; vertical-align: middle; font-size: calc(var(--cell) * 0.46); font-family: var(--font); font-weight: 700; padding: 0; }
+.ws-grid td.ws-bold { border: 1mm solid #000; }
+.ws-grid td.ws-hit { background: #ffe3a6; }
+.sheet__sentence { width: 100%; padding: 3mm 4mm 0; font-size: 5mm; }
+.sheet__sentence-q { text-align: center; margin-bottom: 2mm; }
+.sheet__sentence .line { display: inline-block; min-width: 140mm; border-bottom: 0.4mm solid #111; font-family: var(--font); }
+.sheet__hint { width: 100%; margin-top: auto; padding-top: 6mm; position: relative; }
+.sheet__hint-tag { position: absolute; top: 1mm; left: 4mm; background: #fff; border: 0.4mm solid #222; border-radius: 4mm; padding: 1mm 6mm; font-size: 6.5mm; }
+.sheet__hint-words { border: 0.4mm solid #222; border-radius: 4mm; padding: 6mm 4mm 3mm; font-size: 4.6mm; line-height: 1.6; font-family: var(--font); }
+.sheet__hint-words span { white-space: nowrap; }
+
+/* ----- 화면이 좁을 때 ----- */
+@media (max-width: 900px) {
+  .ws-layout { grid-template-columns: 1fr; }
+  .panel { position: static; max-height: none; }
+}
+
+/* ----- 인쇄 ----- */
+@page { size: A4 portrait; margin: 10mm; }
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .ws-layout { display: block; padding: 0; }
+  .preview { display: block; gap: 0; }
+  .sheet { box-shadow: none; height: 277mm; page-break-after: always; break-after: page; overflow: hidden; }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+  .ws-grid td.ws-hit { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet__answer { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
