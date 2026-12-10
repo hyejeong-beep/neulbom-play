@@ -14,7 +14,7 @@
 
   // 앞으로 추가할 활동 (홈 화면에 '준비 중'으로 표시)
   const PLANNED = [
-    { id: 'hangul', title: '한글 익히기', emoji: '🔤', category: '한글·언어', description: '자모 카드, 받침 놀이, 낱말 만들기' },
+    { id: 'hangul', title: '한자 동', emoji: '🔤', category: '한글·언어', description: '자모 카드, 받침 놀이, 낱말 만들기' },
     { id: 'hidden-picture', title: '숨은그림찾기', emoji: '🔍', category: '관찰·집중', description: '그림 속 숨은 물건 찾기' },
     { id: 'riddle', title: '수수께끼', emoji: '❓', category: '생각·추리', description: 'TV에 띄워 함께 맞히는 수수께끼' },
     { id: 'sudoku', title: '스도쿠', emoji: '🔢', category: '수·논리', description: '4×4, 6×6 그림·숫자 스도쿠 활동지' },
